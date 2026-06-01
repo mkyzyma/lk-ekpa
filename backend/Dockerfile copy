@@ -1,0 +1,17 @@
+
+FROM node:alpine
+
+WORKDIR /app
+
+RUN yarn global add @nestjs/cli
+COPY package.json yarn.lock ./
+
+RUN yarn
+
+COPY . ./
+
+EXPOSE 3000
+
+# CMD [ "yarn", "run", "dev" ]
+
+CMD [ "yarn", "start" ]

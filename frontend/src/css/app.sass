@@ -1,0 +1,63 @@
+@import "header.sass"
+
+.container
+  max-width: 1200px
+  margin: 0 auto
+.q-page
+  padding: 14px 8px
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button
+  -webkit-appearance: none
+  margin: 0
+
+.page-title
+  color: $primary
+  $font-size-page-h1: 2em
+  font-size: $font-size-page-h1
+  line-height: $font-size-page-h1
+  margin: 0
+  font-weight: normal
+  @media screen and (max-width: 800px)
+    text-align: center
+    font-size: $font-size-page-h1 - .3em
+  @media screen and (max-width: 300px)
+    font-size: $font-size-page-h1 - .7em
+
+input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button
+  -webkit-appearance: none
+  margin: 0
+
+input[type="number"]
+  -moz-appearance: textfield
+
+.q-field__native
+  justify-content: center
+
+.department
+  .q-field__native
+    justify-content: flex-start
+
+.input-label
+  font-size: 1.5em
+  font-weight: 400
+  @media screen and (max-width: 800px)
+    font-size: 1.2em
+
+.result-label
+  font-size: 2em
+  @media screen and (max-width: 800px)
+    font-size: 1.7em
+
+  &__value 
+    font-size: 2.5em
+    @media screen and (max-width: 800px)
+      font-size: 2.2em
+
+.slider-label
+  display: flex
+  justify-content: space-between
+  width: 100%
+  font-size: 1.2em
+  line-height: .8em
+  font-weight: 400

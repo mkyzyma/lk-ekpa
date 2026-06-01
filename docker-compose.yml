@@ -1,0 +1,78 @@
+version: '3.7'
+
+services:
+  api:
+    build:
+      context: ./backend
+      # dockerfile: ./Dockerfile
+    env_file:
+      - ./backend/.env
+    container_name: lk-api
+    restart: unless-stopped
+    tty: true
+    # ports:
+    #   - 3000:3000
+    links:
+      - db
+    depends_on:
+      - db
+    volumes:
+      - ./backend/src:/app/src
+      - ./backend/test:/app/test
+      - ./backend/module:/app/module
+      - ./docker/ssl:/etc/ssl
+      # - ./docker/ssl/mincifra/:/usr/local/share/ca-certificates
+    networks:
+      - lk-net
+  db:
+    container_name: lk-db
+    image: 'postgres:13-alpine'
+    restart: unless-stopped
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_PASSWORD: rJ^503xsD3qF
+      POSTGRES_USER: postgres
+      POSTGRES_MULTIPLE_DATABASES: ekpa_book_export,ekpa_book_persistent
+      # - POSTGRES_PASSWORD=admin
+      # - POSTGRES_USER=postgres
+      # - POSTGRES_MULTIPLE_DATABASES=ekpa_book_export,ekpa_book_persistent
+      # PGDATA: /tmp
+    volumes:
+      - ./docker/data/postgres:/var/lib/postgresql/data
+      - ./docker/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
+    networks:
+      - lk-net
+
+  lk:
+    build:
+      context: ./frontend
+      # dockerfile: ./Dockerfile
+    container_name: lk-app
+    restart: unless-stopped
+    tty: true
+    ports:
+      # - '80:80'
+      - '443:443'
+    volumes:
+      - ./docker/nginx:/etc/nginx
+      - ./docker/ssl:/etc/ssl
+      - ./frontend/dist/spa:/var/www/lk.ekpa.ru
+    networks:
+      - lk-net
+
+  redis:
+    image: 'redis:alpine'
+    container_name: lk-redis
+    command: redis-server
+    # ports:
+    #   - 6379:6379
+    volumes:
+      - ./docker/data/redis:/var/lib/redis
+    environment:
+      - REDIS_REPLICATION_MODE=master
+    networks:
+      - lk-net
+networks:
+  lk-net:
+    name: lk-net
